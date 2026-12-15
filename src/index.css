@@ -577,10 +577,13 @@ a {
 
 .project-index span {
   font-family: var(--sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--bronze);
+  border: 1px solid rgba(228, 199, 162, 0.45);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
 }
 
 .project h3 {

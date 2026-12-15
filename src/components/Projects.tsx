@@ -275,9 +275,9 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
               ))}
             </ul>
           </section>
-          <section>
-            <h3>{t.projects.links}</h3>
-            {project.links.length ? (
+          {project.links.length ? (
+            <section>
+              <h3>{t.projects.links}</h3>
               <ul className="case-links">
                 {project.links.map((link) => (
                   <li key={link.href}>
@@ -288,10 +288,8 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p>{project.privateNote?.[lang]}</p>
-            )}
-          </section>
+            </section>
+          ) : null}
         </div>
       </div>
     </div>,

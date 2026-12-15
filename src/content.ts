@@ -27,7 +27,6 @@ export type Project = {
   visual: "parking" | "viaje" | "heatmap" | "signals" | "store";
   caption: Copy;
   shots?: Shot[];
-  privateNote?: Copy;
 };
 
 export type SideProject = {
@@ -92,7 +91,7 @@ export const ui = {
     stack: {
       kicker: "02 — Stack",
       title: "Herramientas con las que ya entrego.",
-      lead: "Lo que figura en el currículum, más lo que ya está en los repositorios públicos y en producción.",
+      lead: "Interfaz, servidor, datos y el hábito de dejarlo en producción.",
       groups: {
         interface: "Interfaz",
         server: "Servidor",
@@ -103,7 +102,7 @@ export const ui = {
     projects: {
       kicker: "03 — Proyectos",
       title: "Trabajo seleccionado",
-      lead: "Dos productos se pueden abrir hoy. Tres son casos privados: el código no es público y aquí no hay datos de clientes ni cifras inventadas.",
+      lead: "Dos productos en vivo y tres casos privados desarrollados de principio a fin.",
       case: "Caso de estudio",
       close: "Cerrar",
       problem: "Problema",
@@ -113,12 +112,12 @@ export const ui = {
       links: "Enlaces",
       others: "Otros proyectos",
       othersLead:
-        "Repositorios públicos que merecen una mirada, aparte de los ejercicios de clase.",
+        "Más trabajo público, con el código a la vista.",
     },
     experience: {
       kicker: "04 — Experiencia",
       title: "Donde lo he puesto a trabajar.",
-      lead: "Cuatro etapas, contadas como están en el currículum.",
+      lead: "Cuatro etapas, de la operación al producto.",
     },
     education: {
       kicker: "05 — Formación",
@@ -191,7 +190,7 @@ export const ui = {
     stack: {
       kicker: "02 — Stack",
       title: "Tools I already ship with.",
-      lead: "What is on the résumé, plus what is already in the public repositories and in production.",
+      lead: "Interface, server, data, and the habit of shipping it.",
       groups: {
         interface: "Interface",
         server: "Server",
@@ -202,7 +201,7 @@ export const ui = {
     projects: {
       kicker: "03 — Projects",
       title: "Selected work",
-      lead: "Two products can be opened today. Three are private case studies: the code is not public, and there is no client data and no invented figures here.",
+      lead: "Two live products and three private cases, built end to end.",
       case: "Case study",
       close: "Close",
       problem: "Problem",
@@ -211,12 +210,12 @@ export const ui = {
       highlights: "Highlights",
       links: "Links",
       others: "Other projects",
-      othersLead: "Public repositories worth a look, aside from coursework exercises.",
+      othersLead: "More public work, with the code in view.",
     },
     experience: {
       kicker: "04 — Experience",
       title: "Where the work has lived.",
-      lead: "Four chapters, told as they stand on the résumé.",
+      lead: "Four chapters, from day-to-day operations to the product.",
     },
     education: {
       kicker: "05 — Education",
@@ -381,17 +380,17 @@ export const projects: Project[] = [
     ],
     visual: "parking",
     caption: {
-      es: "Captura del sitio público. El panel de la portada es una maqueta del propio producto, no un tablero con datos de un cliente.",
-      en: "Capture of the public site. The dashboard on the landing page is the product’s own mockup, not a board of client data.",
+      es: "Sitio en producción.",
+      en: "Live site.",
     },
     shots: [
       shot("media/parking-hero.webp", {
-        es: "Portada pública de Parking SaaS, con el texto de presentación y una maqueta del panel de operación.",
-        en: "Public Parking SaaS landing page, with the introduction and a mockup of the operations panel.",
+        es: "Portada de Parking SaaS en producción.",
+        en: "Parking SaaS landing page, live in production.",
       }),
       shot("media/parking-features.webp", {
-        es: "Sección de características del sitio público de Parking SaaS.",
-        en: "Features section of the public Parking SaaS site.",
+        es: "Características de Parking SaaS.",
+        en: "Parking SaaS features.",
       }),
     ],
   },
@@ -399,7 +398,7 @@ export const projects: Project[] = [
     id: "viaje",
     index: "02",
     title: "Experiencia Viaje",
-    status: { es: "Dos repositorios", en: "Two repositories" },
+    status: { es: "En vivo", en: "Live" },
     summary: {
       es: "Asistente para preparar un viaje: destino, presupuesto, clima, moneda e historial. Angular en el cliente y Laravel en la API.",
       en: "An assistant for preparing a trip: destination, budget, weather, currency, and history. Angular on the client and Laravel on the API.",
@@ -413,8 +412,8 @@ export const projects: Project[] = [
       en: "Planning a trip means crossing country, city, weather, currency, and a budget, and being able to return to a search already made. Scattered across tabs, it gets lost.",
     },
     solution: {
-      es: "Un flujo por pasos. El frontend, en Angular 18 y TypeScript, guía país y ciudad, presupuesto, resumen del viaje e historial de búsquedas, y consulta el clima del destino. La API, en Laravel 10 y PHP 8.1, expone países, ciudades, tasas de cambio, información de moneda y el registro del historial. La interfaz usa Bootstrap 5, RxJS y ng-select. El cliente está pensado para verse como demo estática; la API queda en su propio repositorio.",
-      en: "A step-by-step flow. The frontend, in Angular 18 and TypeScript, walks through country and city, budget, trip summary, and search history, and looks up the weather at the destination. The API, in Laravel 10 and PHP 8.1, exposes countries, cities, exchange rates, currency details, and the stored history. The interface uses Bootstrap 5, RxJS, and ng-select. The client is set up to be viewed as a static demo; the API stays in its own repository.",
+      es: "Un flujo por pasos, con la demo del frontend en línea. Angular 18 y TypeScript guían país y ciudad, presupuesto, resumen del viaje e historial de búsquedas, y consultan el clima del destino. La API, en Laravel 10 y PHP 8.1, expone países, ciudades, tasas de cambio, información de moneda y el registro del historial. La interfaz usa Bootstrap 5, RxJS y ng-select.",
+      en: "A step-by-step flow, with the frontend demo live. Angular 18 and TypeScript walk through country and city, budget, trip summary, and search history, and look up the weather at the destination. The API, in Laravel 10 and PHP 8.1, exposes countries, cities, exchange rates, currency details, and the stored history. The interface uses Bootstrap 5, RxJS, and ng-select.",
     },
     highlights: {
       es: [
@@ -459,30 +458,30 @@ export const projects: Project[] = [
     ],
     visual: "viaje",
     caption: {
-      es: "Ilustración del flujo. No es una captura del producto.",
-      en: "Illustration of the flow. Not a capture of the product.",
+      es: "Destino, presupuesto, resumen e historial.",
+      en: "Destination, budget, summary, and history.",
     },
   },
   {
     id: "montoya",
     index: "03",
     title: "Montoya 360",
-    status: { es: "Caso privado", en: "Private case" },
+    status: { es: "Proyecto privado", en: "Private project" },
     summary: {
       es: "Plataforma de una comunidad de trading, hecha de punta a punta: liquidez, liquidaciones, volumen, sesiones, miembros y administración.",
       en: "A trading-community platform, built end to end: liquidity, liquidations, volume, sessions, members, and administration.",
     },
     role: {
-      es: "Desarrollo completo para un cliente. El repositorio es privado.",
-      en: "End-to-end build for a client. The repository is private.",
+      es: "Desarrollo completo para un cliente.",
+      en: "End-to-end build for a client.",
     },
     problem: {
       es: "Una comunidad de trading necesitaba leer el mercado en vivo —liquidez, liquidaciones, volumen y flujo por sesión— y administrar a sus miembros, sin recomponer el análisis a mano cada vez.",
       en: "A trading community needed to read the market live — liquidity, liquidations, volume, and flow by session — and to administer its members, without rebuilding the analysis by hand each time.",
     },
     solution: {
-      es: "Una plataforma construida de extremo a extremo. Incluye un mapa de calor de liquidez en tiempo real, pools de apalancamiento y de liquidación, perfil de volumen, CVD por sesión de trading, ranking de miembros, panel de administración y un reproductor de música. El stack es Node.js, React y MongoDB. Está desplegada en Render y los archivos viven en Cloudflare R2. No hay enlace al código ni datos del cliente en esta ficha.",
-      en: "A platform built from end to end. It includes a real-time liquidity heatmap, leverage and liquidation pools, a volume profile, CVD by trading session, a member ranking, an admin panel, and a music player. The stack is Node.js, React, and MongoDB. It is deployed on Render, and files live on Cloudflare R2. This page has no link to the code and no client data.",
+      es: "Una plataforma construida de extremo a extremo. Incluye un mapa de calor de liquidez en tiempo real, pools de apalancamiento y de liquidación, perfil de volumen, CVD por sesión de trading, ranking de miembros, panel de administración y un reproductor de música. El stack es Node.js, React y MongoDB. Está desplegada en Render y los archivos viven en Cloudflare R2.",
+      en: "A platform built from end to end. It includes a real-time liquidity heatmap, leverage and liquidation pools, a volume profile, CVD by trading session, a member ranking, an admin panel, and a music player. The stack is Node.js, React, and MongoDB. It is deployed on Render, and files live on Cloudflare R2.",
     },
     highlights: {
       es: [
@@ -510,34 +509,30 @@ export const projects: Project[] = [
     links: [],
     visual: "heatmap",
     caption: {
-      es: "Ilustración. No es una captura y no usa datos reales.",
-      en: "Illustration. Not a screenshot, and it uses no real data.",
-    },
-    privateNote: {
-      es: "Código de cliente. No hay repositorio público.",
-      en: "Client code. There is no public repository.",
+      es: "Liquidez, volumen y sesiones de trading.",
+      en: "Liquidity, volume, and trading sessions.",
     },
   },
   {
     id: "trading",
     index: "04",
     title: "Trading Assistant",
-    status: { es: "Herramienta propia", en: "Own tool" },
+    status: { es: "Proyecto privado", en: "Private project" },
     summary: {
       es: "Plataforma propia de análisis para BTC, ETH y SOL: señales de scalping, alertas por Telegram, posiciones en vivo y replay.",
       en: "A personal analysis platform for BTC, ETH, and SOL: scalping signals, Telegram alerts, live positions, and replay.",
     },
     role: {
-      es: "Diseño y desarrollo de una herramienta propia. El código es privado.",
-      en: "Design and development of a personal tool. The code is private.",
+      es: "Diseño y desarrollo de una herramienta propia.",
+      en: "Design and development of a personal tool.",
     },
     problem: {
       es: "Hacía falta un sistema propio para escalpear BTC, ETH y SOL: una señal a tiempo, un aviso que llegue al momento y una forma de revisar qué habría pasado.",
       en: "What was missing was a personal system for scalping BTC, ETH, and SOL: a timely signal, an alert that arrives in the moment, and a way to review what would have happened.",
     },
     solution: {
-      es: "Un motor de señales de scalping con alertas en tiempo real por Telegram, un seguidor de posiciones en vivo y un motor de backtesting con replay. Los datos viven en MongoDB, el servicio está en Node.js y el despliegue es en Render. La suite pasa de 300 pruebas automatizadas. No hay repositorio público ni resultados de mercado en esta ficha.",
-      en: "A scalping signal engine with real-time Telegram alerts, a live position follower, and a backtesting engine with replay. Data lives in MongoDB, the service is Node.js, and the deploy is on Render. The suite has more than 300 automated tests. There is no public repository and no market results on this page.",
+      es: "Un motor de señales de scalping con alertas en tiempo real por Telegram, un seguidor de posiciones en vivo y un motor de backtesting con replay. Los datos viven en MongoDB, el servicio está en Node.js y el despliegue es en Render. La suite pasa de 300 pruebas automatizadas.",
+      en: "A scalping signal engine with real-time Telegram alerts, a live position follower, and a backtesting engine with replay. Data lives in MongoDB, the service is Node.js, and the deploy is on Render. The suite has more than 300 automated tests.",
     },
     highlights: {
       es: [
@@ -561,34 +556,30 @@ export const projects: Project[] = [
     links: [],
     visual: "signals",
     caption: {
-      es: "Ilustración de la consola. No muestra precios ni operaciones reales.",
-      en: "Illustration of the console. It shows no prices and no real trades.",
-    },
-    privateNote: {
-      es: "Proyecto propio. No hay repositorio público.",
-      en: "Personal project. There is no public repository.",
+      es: "Señales, alerta y replay.",
+      en: "Signals, alert, and replay.",
     },
   },
   {
     id: "tienda",
     index: "05",
     title: "Tienda-Inventario",
-    status: { es: "Producto propio", en: "Own product" },
+    status: { es: "Proyecto privado", en: "Private project" },
     summary: {
       es: "SaaS de tienda e inventario, vendido por suscripción. Productos, stock, ventas, compras y pedidos contra entrega por WhatsApp.",
       en: "A store and inventory SaaS, sold by subscription. Products, stock, sales, purchases, and cash-on-delivery orders over WhatsApp.",
     },
     role: {
-      es: "Producto propio, de la operación al panel. El código es privado.",
-      en: "A personal product, from the operation to the panel. The code is private.",
+      es: "Producto propio, de la operación al panel.",
+      en: "A personal product, from the operation to the panel.",
     },
     problem: {
       es: "Un negocio que vende en el mostrador y por WhatsApp necesita el catálogo, el stock, las ventas y las compras en un solo sistema. Si ese software se ofrece a varios comercios, cada uno configura lo suyo sin ver los datos del otro.",
       en: "A business that sells at the counter and over WhatsApp needs the catalog, the stock, the sales, and the purchases in one system. When that software is offered to several shops, each one configures its own operation without seeing the others’ data.",
     },
     solution: {
-      es: "Un SaaS multiempresa. Cada negocio configura lo suyo: catálogo de productos y variantes, existencias, ventas, compras y pedidos contra entrega con aviso por WhatsApp. La administración es un panel con barra lateral. No hay repositorio público ni cifras de clientes en esta ficha.",
-      en: "A multi-company SaaS. Each business configures its own catalog of products and variants, stock, sales, purchases, and cash-on-delivery orders with a WhatsApp notice. Administration is a panel with a sidebar. There is no public repository and no client figures on this page.",
+      es: "Un SaaS multiempresa. Cada negocio configura lo suyo: catálogo de productos y variantes, existencias, ventas, compras y pedidos contra entrega con aviso por WhatsApp. La administración es un panel con barra lateral.",
+      en: "A multi-company SaaS. Each business configures its own catalog of products and variants, stock, sales, purchases, and cash-on-delivery orders with a WhatsApp notice. Administration is a panel with a sidebar.",
     },
     highlights: {
       es: [
@@ -612,12 +603,8 @@ export const projects: Project[] = [
     links: [],
     visual: "store",
     caption: {
-      es: "Ilustración del panel. No es la interfaz real ni incluye datos de un negocio.",
-      en: "Illustration of the panel. Not the real interface, and it includes no shop data.",
-    },
-    privateNote: {
-      es: "Producto propio. No hay repositorio público.",
-      en: "Own product. There is no public repository.",
+      es: "Catálogo, stock, ventas y pedidos.",
+      en: "Catalog, stock, sales, and orders.",
     },
   },
 ];
