@@ -1,12 +1,23 @@
-import { CV_HREF } from "../config";
+import { CV_HREF, SITE, hasPhoto, asset, yearsSinceOctober2021 } from "../config";
+import { projects, stackGroups } from "../content";
+import { useCycledText } from "../hooks/useCycledText";
 import { useI18n } from "../i18n";
+
+const TECH_COUNT = stackGroups.reduce((total, group) => total + group.items.length, 0);
 
 export function Hero() {
   const { t } = useI18n();
-  const [a, b, c] = t.hero.orbit;
+  const typed = useCycledText(t.hero.roles);
+  const years = yearsSinceOctober2021();
 
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
+      <div className="hero-atmosphere" aria-hidden="true">
+        <span className="blob blob-a" />
+        <span className="blob blob-b" />
+        <span className="blob blob-c" />
+        <span className="hero-mesh" />
+      </div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="kicker">{t.hero.kicker}</p>
@@ -15,7 +26,28 @@ export function Hero() {
             <br />
             <em>{t.hero.titleB}</em>
           </h1>
+          <p className="role-line">
+            <span className="sr-only">{t.hero.roles.join(". ")}</span>
+            <span aria-hidden="true" className="role-type">
+              {typed}
+              <span className="caret" />
+            </span>
+          </p>
           <p className="lede">{t.hero.lead}</p>
+          <dl className="stats">
+            <div>
+              <dd>{years}</dd>
+              <dt>{t.hero.statYears}</dt>
+            </div>
+            <div>
+              <dd>{projects.length}</dd>
+              <dt>{t.hero.statProjects}</dt>
+            </div>
+            <div>
+              <dd>{TECH_COUNT}</dd>
+              <dt>{t.hero.statTech}</dt>
+            </div>
+          </dl>
           <div className="actions">
             <a className="btn" href="#proyectos">
               {t.hero.projects}
@@ -28,22 +60,39 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="orbit" aria-hidden="true">
-          <svg viewBox="0 0 420 420">
-            <circle className="ring" cx="210" cy="210" r="168" />
-            <circle className="ring ring-b" cx="210" cy="210" r="112" />
-            <path className="draw" d="M210 42 C300 70 348 140 348 210" />
-            <path className="draw" d="M78 250 C110 320 170 360 230 348" />
-            <circle className="node" cx="210" cy="42" r="5" />
-            <circle className="node" cx="348" cy="210" r="5" />
-            <circle className="node" cx="92" cy="286" r="5" />
-          </svg>
-          <div className="orbit-core">AE</div>
-          <span className="sat sat-a">{a}</span>
-          <span className="sat sat-b">{b}</span>
-          <span className="sat sat-c">{c}</span>
-        </div>
+        <HeroStage />
       </div>
     </section>
+  );
+}
+
+function HeroStage() {
+  return (
+    <div className="stage" aria-hidden="true">
+      <div className="stage-card stage-code">
+        <span className="stage-k">API</span>
+        <span className="code-line" />
+        <span className="code-line short" />
+        <span className="code-line" />
+      </div>
+      <div className="stage-core">
+        <span className="stage-ring" />
+        <span className="stage-ring stage-ring-b" />
+        {hasPhoto ? (
+          <img className="stage-photo" src={asset(SITE.photo)} alt="" />
+        ) : (
+          <span className="stage-ae">AE</span>
+        )}
+      </div>
+      <div className="stage-card stage-board">
+        <span className="stage-k">UI</span>
+        <span className="bars-mini">
+          <i /><i /><i /><i /><i /><i />
+        </span>
+        <span className="code-line" />
+      </div>
+      <span className="stage-chip chip-sql">SQL</span>
+      <span className="stage-chip chip-node">Node</span>
+    </div>
   );
 }

@@ -12,7 +12,8 @@
     "@fontsource/instrument-serif": "^5.2.8",
     "@fontsource/outfit": "^5.2.8",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "simple-icons": "^15.16.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.7",

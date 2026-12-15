@@ -3,6 +3,7 @@ import { useReveal } from "./hooks/useReveal";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
+import { Services } from "./components/Services";
 import { Stack } from "./components/Stack";
 import { Projects } from "./components/Projects";
 import { Experience } from "./components/Experience";
@@ -24,6 +25,7 @@ export function App() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
+        <Services />
         <Stack />
         <Projects />
         <Experience />

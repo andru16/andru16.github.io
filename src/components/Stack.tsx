@@ -1,11 +1,12 @@
 import { stackGroups } from "../content";
 import { useI18n } from "../i18n";
+import { BrandIcon } from "./Logos";
 
 export function Stack() {
   const { t } = useI18n();
 
   return (
-    <section className="section reveal" id="stack" aria-labelledby="stack-title">
+    <section className="section reveal band band-grid" id="stack" aria-labelledby="stack-title">
       <div className="wrap">
         <p className="kicker">{t.stack.kicker}</p>
         <h2 id="stack-title">{t.stack.title}</h2>
@@ -18,7 +19,7 @@ export function Stack() {
                 {group.items.map((item) => (
                   <li className="mark" key={item.name}>
                     <span className="mark-glyph" aria-hidden="true">
-                      {item.mark}
+                      <BrandIcon id={item.icon} />
                     </span>
                     <span>{item.name}</span>
                   </li>

@@ -55,6 +55,7 @@ export const ui = {
     sectionsLabel: "Secciones",
     nav: {
       about: "Sobre mí",
+      services: "Servicios",
       stack: "Stack",
       projects: "Proyectos",
       experience: "Experiencia",
@@ -72,7 +73,38 @@ export const ui = {
       projects: "Ver proyectos",
       contact: "Contacto",
       cv: "Descargar CV",
-      orbit: ["Interfaz", "API", "Datos"] as const,
+      roles: [
+        "Desarrollador full stack",
+        "APIs y backend",
+        "Bases de datos",
+        "SaaS y paneles",
+      ] as const,
+      statYears: "años de experiencia",
+      statProjects: "proyectos destacados",
+      statTech: "tecnologías",
+    },
+    services: {
+      kicker: "02 — Qué hago",
+      title: "Servicios con los que ya entrego.",
+      lead: "Cuatro oficios que se repiten en el currículum y en los productos.",
+      items: [
+        {
+          title: "Desarrollo web full stack",
+          text: "Aplicaciones de principio a fin: la interfaz que usa el equipo y la lógica que la sostiene. React, Vue, Angular y el cuidado de lo que queda en producción.",
+        },
+        {
+          title: "APIs y backend",
+          text: "Servicios REST, autenticación y la pieza que conecta la pantalla con los datos. Node.js, Express, PHP y Laravel.",
+        },
+        {
+          title: "Bases de datos",
+          text: "Modelo, relaciones y consultas que aguantan el día a día. MongoDB, MySQL, MariaDB y SQL Server.",
+        },
+        {
+          title: "SaaS y paneles administrativos",
+          text: "Productos para varios negocios: roles, operación, inventario o caja. Paneles que un equipo puede usar cada día.",
+        },
+      ],
     },
     about: {
       kicker: "01 — Sobre mí",
@@ -89,7 +121,7 @@ export const ui = {
       ] as const,
     },
     stack: {
-      kicker: "02 — Stack",
+      kicker: "03 — Stack",
       title: "Herramientas con las que ya entrego.",
       lead: "Interfaz, servidor, datos y el hábito de dejarlo en producción.",
       groups: {
@@ -100,7 +132,7 @@ export const ui = {
       },
     },
     projects: {
-      kicker: "03 — Proyectos",
+      kicker: "04 — Proyectos",
       title: "Trabajo seleccionado",
       lead: "Dos productos en vivo y tres casos privados desarrollados de principio a fin.",
       case: "Caso de estudio",
@@ -115,19 +147,19 @@ export const ui = {
         "Más trabajo público, con el código a la vista.",
     },
     experience: {
-      kicker: "04 — Experiencia",
+      kicker: "05 — Experiencia",
       title: "Donde lo he puesto a trabajar.",
       lead: "Cuatro etapas, de la operación al producto.",
     },
     education: {
-      kicker: "05 — Formación",
+      kicker: "06 — Formación",
       title: "Estudios y cursos.",
       studies: "Historial académico",
       courses: "Cursos",
       graduated: "Graduación",
     },
     contact: {
-      kicker: "06 — Contacto",
+      kicker: "07 — Contacto",
       title: "Un correo basta para empezar.",
       lead: "Si el trabajo encaja, escríbame. Respondo con el contexto encima de la mesa.",
       name: "Nombre",
@@ -154,6 +186,7 @@ export const ui = {
     sectionsLabel: "Sections",
     nav: {
       about: "About",
+      services: "Services",
       stack: "Stack",
       projects: "Projects",
       experience: "Experience",
@@ -171,7 +204,38 @@ export const ui = {
       projects: "View projects",
       contact: "Contact",
       cv: "Download CV",
-      orbit: ["Interface", "API", "Data"] as const,
+      roles: [
+        "Full-stack developer",
+        "APIs and backend",
+        "Databases",
+        "SaaS and admin panels",
+      ] as const,
+      statYears: "years of experience",
+      statProjects: "featured projects",
+      statTech: "technologies",
+    },
+    services: {
+      kicker: "02 — What I do",
+      title: "Services I already ship.",
+      lead: "Four kinds of work that show up in the résumé and in the products.",
+      items: [
+        {
+          title: "Full-stack web development",
+          text: "Applications from end to end: the interface a team uses and the logic behind it. React, Vue, Angular, and care for what stays in production.",
+        },
+        {
+          title: "APIs and backend",
+          text: "REST services, authentication, and the piece that joins the screen to the data. Node.js, Express, PHP, and Laravel.",
+        },
+        {
+          title: "Databases",
+          text: "Models, relations, and queries that hold up day to day. MongoDB, MySQL, MariaDB, and SQL Server.",
+        },
+        {
+          title: "SaaS and admin panels",
+          text: "Products for several businesses: roles, operations, inventory, or the till. Panels a team can use every day.",
+        },
+      ],
     },
     about: {
       kicker: "01 — About",
@@ -188,7 +252,7 @@ export const ui = {
       ] as const,
     },
     stack: {
-      kicker: "02 — Stack",
+      kicker: "03 — Stack",
       title: "Tools I already ship with.",
       lead: "Interface, server, data, and the habit of shipping it.",
       groups: {
@@ -199,7 +263,7 @@ export const ui = {
       },
     },
     projects: {
-      kicker: "03 — Projects",
+      kicker: "04 — Projects",
       title: "Selected work",
       lead: "Two live products and three private cases, built end to end.",
       case: "Case study",
@@ -213,19 +277,19 @@ export const ui = {
       othersLead: "More public work, with the code in view.",
     },
     experience: {
-      kicker: "04 — Experience",
+      kicker: "05 — Experience",
       title: "Where the work has lived.",
       lead: "Four chapters, from day-to-day operations to the product.",
     },
     education: {
-      kicker: "05 — Education",
+      kicker: "06 — Education",
       title: "Studies and courses.",
       studies: "Academic record",
       courses: "Courses",
       graduated: "Graduation",
     },
     contact: {
-      kicker: "06 — Contact",
+      kicker: "07 — Contact",
       title: "An email is enough to begin.",
       lead: "If the work fits, write to me. I answer with the context on the table.",
       name: "Name",
@@ -248,48 +312,48 @@ export const ui = {
 
 export const stackGroups: {
   id: keyof (typeof ui)["es"]["stack"]["groups"];
-  items: { name: string; mark: string }[];
+  items: { name: string; mark: string; icon: string }[];
 }[] = [
   {
     id: "interface",
     items: [
-      { name: "HTML5", mark: "H5" },
-      { name: "CSS3", mark: "C3" },
-      { name: "JavaScript", mark: "JS" },
-      { name: "TypeScript", mark: "TS" },
-      { name: "React", mark: "Re" },
-      { name: "Vue.js", mark: "Vu" },
-      { name: "Angular", mark: "Ng" },
-      { name: "Bootstrap", mark: "Bs" },
-      { name: "Tailwind CSS", mark: "Tw" },
+      { name: "HTML5", mark: "H5", icon: "html" },
+      { name: "CSS3", mark: "C3", icon: "css" },
+      { name: "JavaScript", mark: "JS", icon: "javascript" },
+      { name: "TypeScript", mark: "TS", icon: "typescript" },
+      { name: "React", mark: "Re", icon: "react" },
+      { name: "Vue.js", mark: "Vu", icon: "vue" },
+      { name: "Angular", mark: "Ng", icon: "angular" },
+      { name: "Bootstrap", mark: "Bs", icon: "bootstrap" },
+      { name: "Tailwind CSS", mark: "Tw", icon: "tailwind" },
     ],
   },
   {
     id: "server",
     items: [
-      { name: "Node.js", mark: "No" },
-      { name: "Express", mark: "Ex" },
-      { name: "PHP", mark: "Ph" },
-      { name: "Laravel", mark: "Lv" },
+      { name: "Node.js", mark: "No", icon: "node" },
+      { name: "Express", mark: "Ex", icon: "express" },
+      { name: "PHP", mark: "Ph", icon: "php" },
+      { name: "Laravel", mark: "Lv", icon: "laravel" },
     ],
   },
   {
     id: "data",
     items: [
-      { name: "MongoDB", mark: "Mg" },
-      { name: "MySQL", mark: "My" },
-      { name: "MariaDB", mark: "Ma" },
-      { name: "SQL Server", mark: "Ss" },
+      { name: "MongoDB", mark: "Mg", icon: "mongodb" },
+      { name: "MySQL", mark: "My", icon: "mysql" },
+      { name: "MariaDB", mark: "Ma", icon: "mariadb" },
+      { name: "SQL Server", mark: "Ss", icon: "sqlserver" },
     ],
   },
   {
     id: "practice",
     items: [
-      { name: "Git", mark: "Git" },
-      { name: "Bitbucket", mark: "Bb" },
-      { name: "CI/CD", mark: "Ci" },
-      { name: "APIs REST", mark: "API" },
-      { name: "Testing", mark: "Ok" },
+      { name: "Git", mark: "Git", icon: "git" },
+      { name: "Bitbucket", mark: "Bb", icon: "bitbucket" },
+      { name: "CI/CD", mark: "Ci", icon: "cicd" },
+      { name: "APIs REST", mark: "API", icon: "api" },
+      { name: "Testing", mark: "Ok", icon: "testing" },
     ],
   },
 ];

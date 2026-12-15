@@ -5,7 +5,7 @@ export function About() {
   const { t } = useI18n();
 
   return (
-    <section className="section reveal" id="sobre" aria-labelledby="sobre-title">
+    <section className="section reveal band band-lift" id="sobre" aria-labelledby="sobre-title">
       <div className="wrap about-grid">
         <div className="about-copy">
           <p className="kicker">{t.about.kicker}</p>
