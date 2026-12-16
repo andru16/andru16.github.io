@@ -31,6 +31,8 @@ export type Project = {
 
 export type SideProject = {
   title: string;
+  /** Hidden from the site for now; kept here so it can come back later. */
+  hidden?: boolean;
   summary: Copy;
   stack: string;
   links: ProjectLink[];
@@ -50,13 +52,13 @@ export const ui = {
   es: {
     metaTitle: "Andrés Escobar — Desarrollador Full Stack Senior",
     metaDescription:
-      "Andrés Escobar, desarrollador full stack senior. PHP/Laravel, Vue y MERN. Productos completos, de la arquitectura a producción.",
+      "Andrés Escobar, desarrollador full stack senior. PHP/Laravel, Vue y MERN. Desarrollo aplicaciones web completas, desde la base de datos hasta la interfaz.",
     skip: "Saltar al contenido",
     sectionsLabel: "Secciones",
     nav: {
       about: "Sobre mí",
-      services: "Especialidades",
-      stack: "Stack",
+      services: "Habilidades",
+      stack: "Tecnologías",
       projects: "Proyectos",
       experience: "Experiencia",
       education: "Formación",
@@ -69,8 +71,7 @@ export const ui = {
       kicker: "Andrés Escobar",
       title: "Desarrollador Full Stack Senior",
       stackLine: "PHP/Laravel · Vue · MERN",
-      lead: "Productos completos, de la arquitectura a producción.",
-      availability: "Disponible para trabajo remoto y para equipos en España.",
+      lead: "Desarrollo aplicaciones web completas, desde la base de datos hasta la interfaz.",
       projects: "Ver proyectos",
       contact: "Contacto",
       cv: "Descargar CV",
@@ -85,9 +86,9 @@ export const ui = {
       ],
     },
     services: {
-      kicker: "01 — Especialidades",
-      title: "Donde está el oficio.",
-      lead: "Tres frentes. Cada uno con trabajo ya entregado.",
+      kicker: "01 — Habilidades",
+      title: "Habilidades",
+      lead: "Tecnologías con las que trabajo.",
       items: [
         {
           title: "Backend PHP / Laravel",
@@ -124,22 +125,22 @@ export const ui = {
     },
     about: {
       kicker: "05 — Sobre mí",
-      title: "Oficio claro, de la base de datos a la pantalla.",
+      title: "Sobre mí",
       p1: "Soy un desarrollador de software con experiencia en la creación y el mantenimiento de aplicaciones y sitios web, en la gestión de bases de datos y en la implementación de APIs. Busco soluciones eficientes y escalables, con buenas prácticas y tecnologías actuales.",
       p2: "Trabajo en equipo, con orden y con ganas de seguir aprendiendo. Entrego la funcionalidad y también dejo el sistema claro: pruebas, documentación y el arreglo de lo que falla en producción.",
-      p3: "Colombia es mi base. La arquitectura, la interfaz y los datos sirven igual a cualquier equipo que construya producto en serio.",
+      p3: "Vivo en Colombia.",
       factsTitle: "En breve",
       facts: [
         ["Base", "Colombia"],
-        ["Oficio", "Full stack"],
+        ["Perfil", "Full stack"],
         ["Desde", "2021"],
         ["Código", "github.com/andru16"],
       ] as const,
     },
     stack: {
-      kicker: "04 — Stack",
-      title: "Herramientas con las que ya entrego.",
-      lead: "Interfaz, servidor, datos y el hábito de dejarlo en producción.",
+      kicker: "04 — Tecnologías",
+      title: "Stack tecnológico",
+      lead: "Lenguajes, frameworks y bases de datos que uso.",
       groups: {
         interface: "Interfaz",
         server: "Servidor",
@@ -149,9 +150,10 @@ export const ui = {
     },
     projects: {
       kicker: "03 — Proyectos",
-      title: "Trabajo seleccionado",
-      lead: "Dos productos en vivo y tres casos privados desarrollados de principio a fin.",
+      title: "Proyectos",
+      lead: "Dos productos propios con demo en línea y tres casos de estudio privados.",
       case: "Caso de estudio",
+      demo: "Ver demo",
       close: "Cerrar",
       problem: "Problema",
       solution: "Solución",
@@ -160,19 +162,19 @@ export const ui = {
       links: "Enlaces",
       others: "Otros proyectos",
       othersLead:
-        "Más trabajo público, con el código a la vista.",
+        "Otros proyectos públicos.",
     },
     experience: {
       kicker: "02 — Experiencia",
-      title: "Trayectoria.",
-      lead: "Cuatro etapas. Del puesto de programación al producto en MERN.",
+      title: "Experiencia laboral",
+      lead: "Empresas y proyectos donde he trabajado.",
     },
     education: {
       kicker: "06 — Formación",
       title: "Estudios y cursos.",
       studies: "Historial académico",
       courses: "Cursos",
-      graduated: "Graduación",
+      graduated: "Año",
     },
     contact: {
       kicker: "07 — Contacto",
@@ -199,13 +201,13 @@ export const ui = {
   en: {
     metaTitle: "Andrés Escobar — Senior Full Stack Developer",
     metaDescription:
-      "Andrés Escobar, senior full-stack developer. PHP/Laravel, Vue, and MERN. Complete products, from architecture to production.",
+      "Andrés Escobar, senior full-stack developer. PHP/Laravel, Vue, and MERN. I build complete web applications, from the database to the interface.",
     skip: "Skip to content",
     sectionsLabel: "Sections",
     nav: {
       about: "About",
-      services: "Expertise",
-      stack: "Stack",
+      services: "Skills",
+      stack: "Technologies",
       projects: "Projects",
       experience: "Experience",
       education: "Education",
@@ -218,8 +220,7 @@ export const ui = {
       kicker: "Andrés Escobar",
       title: "Senior Full Stack Developer",
       stackLine: "PHP/Laravel · Vue · MERN",
-      lead: "Complete products, from architecture to production.",
-      availability: "Available for remote work and for teams in Spain.",
+      lead: "I build complete web applications, from the database to the interface.",
       projects: "View projects",
       contact: "Contact",
       cv: "Download CV",
@@ -234,9 +235,9 @@ export const ui = {
       ],
     },
     services: {
-      kicker: "01 — Expertise",
-      title: "Where the craft sits.",
-      lead: "Three fronts. Each one already shipped.",
+      kicker: "01 — Skills",
+      title: "Skills",
+      lead: "Technologies I work with.",
       items: [
         {
           title: "PHP / Laravel backend",
@@ -273,22 +274,22 @@ export const ui = {
     },
     about: {
       kicker: "05 — About",
-      title: "A clear craft, from the database to the screen.",
+      title: "About me",
       p1: "I am a software developer with experience building and maintaining applications and websites, managing databases, and implementing APIs. I aim for efficient, scalable solutions, with sound practice and current tools.",
       p2: "I work with a team, with order, and with a wish to keep learning. I ship the feature and I also leave the system clear: tests, documentation, and a fix for what breaks in production.",
-      p3: "Colombia is home. Architecture, interface, and data travel the same way to any team that builds a real product.",
+      p3: "I live in Colombia.",
       factsTitle: "In short",
       facts: [
         ["Base", "Colombia"],
-        ["Craft", "Full stack"],
+        ["Profile", "Full stack"],
         ["Since", "2021"],
         ["Code", "github.com/andru16"],
       ] as const,
     },
     stack: {
-      kicker: "04 — Stack",
-      title: "Tools I already ship with.",
-      lead: "Interface, server, data, and the habit of shipping it.",
+      kicker: "04 — Technologies",
+      title: "Tech stack",
+      lead: "Languages, frameworks, and databases I use.",
       groups: {
         interface: "Interface",
         server: "Server",
@@ -298,9 +299,10 @@ export const ui = {
     },
     projects: {
       kicker: "03 — Projects",
-      title: "Selected work",
-      lead: "Two live products and three private cases, built end to end.",
+      title: "Projects",
+      lead: "Two of my own products with a live demo and three private case studies.",
       case: "Case study",
+      demo: "View demo",
       close: "Close",
       problem: "Problem",
       solution: "Solution",
@@ -308,19 +310,19 @@ export const ui = {
       highlights: "Highlights",
       links: "Links",
       others: "Other projects",
-      othersLead: "More public work, with the code in view.",
+      othersLead: "Other public projects.",
     },
     experience: {
       kicker: "02 — Experience",
-      title: "Track record.",
-      lead: "Four chapters. From the programming desk to a MERN product.",
+      title: "Work experience",
+      lead: "Companies and projects where I have worked.",
     },
     education: {
       kicker: "06 — Education",
       title: "Studies and courses.",
       studies: "Academic record",
       courses: "Courses",
-      graduated: "Graduation",
+      graduated: "Year",
     },
     contact: {
       kicker: "07 — Contact",
@@ -670,8 +672,8 @@ export const projects: Project[] = [
       en: "A store and inventory SaaS, sold by subscription. Products, stock, sales, purchases, and cash-on-delivery orders over WhatsApp.",
     },
     role: {
-      es: "Producto propio, de la operación al panel.",
-      en: "A personal product, from the operation to the panel.",
+      es: "Diseño y desarrollo de un producto propio.",
+      en: "Design and development of my own product.",
     },
     problem: {
       es: "Un negocio que vende en el mostrador y por WhatsApp necesita el catálogo, el stock, las ventas y las compras en un solo sistema. Si ese software se ofrece a varios comercios, cada uno configura lo suyo sin ver los datos del otro.",
@@ -734,6 +736,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario",
+    hidden: true,
     summary: {
       es: "Panel y API para artículos, categorías, proveedores, movimientos de inventario, usuarios y roles. Node.js, Express y MongoDB.",
       en: "A panel and API for articles, categories, suppliers, stock movements, users, and roles. Node.js, Express, and MongoDB.",
@@ -748,6 +751,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario Almacén",
+    hidden: true,
     summary: {
       es: "Almacén en Laravel: productos, marcas, categorías, compras, ventas, facturación, ingresos y salidas, clientes y proveedores.",
       en: "A Laravel warehouse: products, brands, categories, purchases, sales, invoicing, stock in and out, customers, and suppliers.",
@@ -762,6 +766,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario escolar",
+    hidden: true,
     summary: {
       es: "Aplicación de consola en Python y SQLite para categorías, productos y estadísticas de inventario.",
       en: "A Python and SQLite console app for categories, products, and inventory statistics.",
@@ -852,14 +857,6 @@ export const jobs: Job[] = [
 ];
 
 export const studies: Study[] = [
-  {
-    when: "2026",
-    title: {
-      es: "Tecnólogo en Desarrollo de Software",
-      en: "Technologist degree in Software Development",
-    },
-    place: "Fundación Universitaria Católica Lumen Gentium",
-  },
   {
     when: "2022",
     title: { es: "Técnico en Programación", en: "Technician in Programming" },

@@ -45,7 +45,6 @@ export function Hero() {
               {t.hero.contact}
             </a>
           </div>
-          <p className="availability">{t.hero.availability}</p>
         </div>
         <aside className="spec" aria-label={t.hero.specLabel}>
           {hasPhoto ? (

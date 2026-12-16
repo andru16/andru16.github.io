@@ -43,10 +43,13 @@ export function Projects() {
         <h2 id="proyectos-title">{t.projects.title}</h2>
         <p className="lede">{t.projects.lead}</p>
         <div>
-          {projects.map((project, index) => (
+          {projects.map((project, index) => {
+            const demo = demoLink(project);
+            return (
             <article
               className={`project${index % 2 === 1 ? " is-flip" : ""}`}
               key={project.id}
+              data-demo={demo ? "true" : undefined}
               id={`proyecto-${project.id}`}
             >
               <div className="project-copy">
@@ -63,20 +66,40 @@ export function Projects() {
                   ))}
                 </ul>
                 <div className="project-actions">
-                  <button type="button" className="btn" onClick={() => open(project.id)}>
-                    {t.projects.case}
-                  </button>
-                  {project.links.slice(0, 2).map((link) => (
-                    <a
-                      key={link.href}
-                      className="btn btn-ghost"
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.label[lang]}
-                    </a>
-                  ))}
+                  {demo ? (
+                    <>
+                      <a
+                        className="btn"
+                        href={demo.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.projects.demo}
+                        <span aria-hidden="true"> ↗</span>
+                      </a>
+                      <button type="button" className="btn btn-ghost" onClick={() => open(project.id)}>
+                        {t.projects.case}
+                      </button>
+                    </>
+                  ) : (
+                    <button type="button" className="btn" onClick={() => open(project.id)}>
+                      {t.projects.case}
+                    </button>
+                  )}
+                  {project.links
+                    .filter((link) => link !== demo)
+                    .slice(0, demo ? 1 : 2)
+                    .map((link) => (
+                      <a
+                        key={link.href}
+                        className="btn btn-ghost"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label[lang]}
+                      </a>
+                    ))}
                 </div>
               </div>
               <figure className="project-visual">
@@ -101,14 +124,15 @@ export function Projects() {
                 <figcaption className="caption">{project.caption[lang]}</figcaption>
               </figure>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <div style={{ marginTop: "3.5rem" }}>
           <h3 className="subhead">{t.projects.others}</h3>
           <p className="lede">{t.projects.othersLead}</p>
           <ul className="side-grid">
-            {sideProjects.map((item) => (
+            {sideProjects.filter((item) => !item.hidden).map((item) => (
               <li className="side" key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.summary[lang]}</p>
@@ -131,6 +155,11 @@ export function Projects() {
       ) : null}
     </section>
   );
+}
+
+/** The public demo of a project, if it has one (link labelled "Demo"). */
+function demoLink(project: Project) {
+  return project.links.find((link) => link.label.es === "Demo");
 }
 
 function Frame({ children, label }: { children: ReactNode; label?: string }) {
@@ -200,6 +229,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
   }, [project.id]);
 
   const illustration = project.visual === "parking" ? null : project.visual;
+  const demo = demoLink(project);
 
   return createPortal(
     <div className="modal-root">
@@ -282,8 +312,13 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
               <ul className="case-links">
                 {project.links.map((link) => (
                   <li key={link.href}>
-                    <a className="btn btn-ghost" href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label[lang]}
+                    <a
+                      className={link === demo ? "btn" : "btn btn-ghost"}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link === demo ? t.projects.demo : link.label[lang]}
                       <span aria-hidden="true"> ↗</span>
                     </a>
                   </li>
