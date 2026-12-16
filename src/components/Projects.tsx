@@ -37,7 +37,7 @@ export function Projects() {
   }
 
   return (
-    <section className="section reveal" id="proyectos" aria-labelledby="proyectos-title">
+    <section className="section reveal band band-warm" id="proyectos" aria-labelledby="proyectos-title">
       <div className="wrap">
         <p className="kicker">{t.projects.kicker}</p>
         <h2 id="proyectos-title">{t.projects.title}</h2>
@@ -55,6 +55,7 @@ export function Projects() {
                   <span>{project.status[lang]}</span>
                 </p>
                 <h3>{project.title}</h3>
+                <p className="role">{project.role[lang]}</p>
                 <p>{project.summary[lang]}</p>
                 <ul className="chips">
                   {project.stack.slice(0, 6).map((item) => (

@@ -3,6 +3,7 @@ import { useReveal } from "./hooks/useReveal";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
+import { Services } from "./components/Services";
 import { Stack } from "./components/Stack";
 import { Projects } from "./components/Projects";
 import { Experience } from "./components/Experience";
@@ -19,14 +20,14 @@ export function App() {
       <a className="skip" href="#contenido">
         {t.skip}
       </a>
-      <p className="spine">Andrés Escobar — {t.footer}</p>
       <Header />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <About />
-        <Stack />
-        <Projects />
+        <Services />
         <Experience />
+        <Projects />
+        <Stack />
+        <About />
         <Education />
         <Contact />
       </main>

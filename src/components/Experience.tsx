@@ -11,17 +11,22 @@ export function Experience() {
         <h2 id="experiencia-title">{t.experience.title}</h2>
         <p className="lede">{t.experience.lead}</p>
         <ol className="timeline">
-          {jobs.map((job) => (
+          {jobs.map((job, index) => (
             <li key={job.place}>
               <p className="when">{job.when[lang]}</p>
-              <div>
-                <h3>{job.role[lang]}</h3>
-                <p className="place">{job.place}</p>
-                <ul className="job-points">
-                  {job.points[lang].map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+              <div className="job-body">
+                <span className="job-mark" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                <div>
+                  <h3>{job.role[lang]}</h3>
+                  <p className="place">{job.place}</p>
+                  <ul className="job-points">
+                    {job.points[lang].map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </li>
           ))}

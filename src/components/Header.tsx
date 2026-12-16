@@ -4,6 +4,7 @@ import { useI18n } from "../i18n";
 
 const LINKS = [
   ["about", "#sobre"],
+  ["services", "#especialidades"],
   ["stack", "#stack"],
   ["projects", "#proyectos"],
   ["experience", "#experiencia"],
