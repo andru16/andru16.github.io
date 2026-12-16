@@ -4,17 +4,24 @@ import { useI18n } from "../i18n";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** FormSubmit: static-site form-to-email, no account or key. Delivers to SITE.email. */
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${SITE.email}`;
+
 export function Contact() {
   const { t } = useI18n();
   const [note, setNote] = useState("");
   const [invalid, setInvalid] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
+    const trap = String(data.get("_honey") ?? "").trim();
 
     if (!name) {
       setInvalid(true);
@@ -32,11 +39,42 @@ export function Contact() {
       return;
     }
 
-    const subject = encodeURIComponent(`${t.contact.subject} — ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+    // Honeypot: only bots fill this hidden field. Pretend it worked and send nothing.
+    if (trap) {
+      setInvalid(false);
+      setNote(t.contact.sent);
+      form.reset();
+      return;
+    }
+
     setInvalid(false);
-    setNote(`${t.contact.sent} ${SITE.email}.`);
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    setSending(true);
+    setNote(t.contact.sending);
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `${t.contact.subject} — ${name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { success?: unknown };
+      // FormSubmit answers HTTP 200 even on errors; success is the string "true" only when delivered.
+      if (!response.ok || String(result.success) !== "true") throw new Error("not delivered");
+      setNote(t.contact.sent);
+      form.reset();
+    } catch {
+      setInvalid(true);
+      setNote(`${t.contact.sendError} ${SITE.email}.`);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -83,6 +121,14 @@ export function Contact() {
           </a>
         </div>
         <form className="form contact-form" onSubmit={onSubmit} noValidate>
+          <input
+            className="hp-field"
+            type="text"
+            name="_honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <label className="field">
             <span>{t.contact.name}</span>
             <input name="name" type="text" autoComplete="name" maxLength={120} required />
@@ -95,8 +141,8 @@ export function Contact() {
             <span>{t.contact.message}</span>
             <textarea name="message" maxLength={4000} required />
           </label>
-          <button className="btn" type="submit">
-            {t.contact.send}
+          <button className="btn" type="submit" disabled={sending} aria-busy={sending}>
+            {sending ? t.contact.sending : t.contact.send}
           </button>
           <p className="form-note" role="status" data-error={invalid ? "true" : "false"}>
             {note}
