@@ -52,7 +52,7 @@ export const ui = {
   es: {
     metaTitle: "Andrés Escobar — Desarrollador Full Stack Senior",
     metaDescription:
-      "Andrés Escobar, desarrollador full stack senior. PHP/Laravel, Vue y MERN. Productos completos, de la arquitectura a producción.",
+      "Andrés Escobar, desarrollador full stack senior. PHP/Laravel, Vue y MERN. Desarrollo aplicaciones web completas, desde la base de datos hasta la interfaz.",
     skip: "Saltar al contenido",
     sectionsLabel: "Secciones",
     nav: {
@@ -71,7 +71,7 @@ export const ui = {
       kicker: "Andrés Escobar",
       title: "Desarrollador Full Stack Senior",
       stackLine: "PHP/Laravel · Vue · MERN",
-      lead: "Productos completos, de la arquitectura a producción.",
+      lead: "Desarrollo aplicaciones web completas, desde la base de datos hasta la interfaz.",
       projects: "Ver proyectos",
       contact: "Contacto",
       cv: "Descargar CV",
@@ -125,14 +125,14 @@ export const ui = {
     },
     about: {
       kicker: "05 — Sobre mí",
-      title: "Oficio claro, de la base de datos a la pantalla.",
+      title: "Sobre mí",
       p1: "Soy un desarrollador de software con experiencia en la creación y el mantenimiento de aplicaciones y sitios web, en la gestión de bases de datos y en la implementación de APIs. Busco soluciones eficientes y escalables, con buenas prácticas y tecnologías actuales.",
       p2: "Trabajo en equipo, con orden y con ganas de seguir aprendiendo. Entrego la funcionalidad y también dejo el sistema claro: pruebas, documentación y el arreglo de lo que falla en producción.",
-      p3: "Colombia es mi base. La arquitectura, la interfaz y los datos sirven igual a cualquier equipo que construya producto en serio.",
+      p3: "Vivo en Colombia.",
       factsTitle: "En breve",
       facts: [
         ["Base", "Colombia"],
-        ["Oficio", "Full stack"],
+        ["Perfil", "Full stack"],
         ["Desde", "2021"],
         ["Código", "github.com/andru16"],
       ] as const,
@@ -162,7 +162,7 @@ export const ui = {
       links: "Enlaces",
       others: "Otros proyectos",
       othersLead:
-        "Más trabajo público, con el código a la vista.",
+        "Otros proyectos públicos.",
     },
     experience: {
       kicker: "02 — Experiencia",
@@ -201,7 +201,7 @@ export const ui = {
   en: {
     metaTitle: "Andrés Escobar — Senior Full Stack Developer",
     metaDescription:
-      "Andrés Escobar, senior full-stack developer. PHP/Laravel, Vue, and MERN. Complete products, from architecture to production.",
+      "Andrés Escobar, senior full-stack developer. PHP/Laravel, Vue, and MERN. I build complete web applications, from the database to the interface.",
     skip: "Skip to content",
     sectionsLabel: "Sections",
     nav: {
@@ -220,7 +220,7 @@ export const ui = {
       kicker: "Andrés Escobar",
       title: "Senior Full Stack Developer",
       stackLine: "PHP/Laravel · Vue · MERN",
-      lead: "Complete products, from architecture to production.",
+      lead: "I build complete web applications, from the database to the interface.",
       projects: "View projects",
       contact: "Contact",
       cv: "Download CV",
@@ -274,14 +274,14 @@ export const ui = {
     },
     about: {
       kicker: "05 — About",
-      title: "A clear craft, from the database to the screen.",
+      title: "About me",
       p1: "I am a software developer with experience building and maintaining applications and websites, managing databases, and implementing APIs. I aim for efficient, scalable solutions, with sound practice and current tools.",
       p2: "I work with a team, with order, and with a wish to keep learning. I ship the feature and I also leave the system clear: tests, documentation, and a fix for what breaks in production.",
-      p3: "Colombia is home. Architecture, interface, and data travel the same way to any team that builds a real product.",
+      p3: "I live in Colombia.",
       factsTitle: "In short",
       facts: [
         ["Base", "Colombia"],
-        ["Craft", "Full stack"],
+        ["Profile", "Full stack"],
         ["Since", "2021"],
         ["Code", "github.com/andru16"],
       ] as const,
@@ -310,7 +310,7 @@ export const ui = {
       highlights: "Highlights",
       links: "Links",
       others: "Other projects",
-      othersLead: "More public work, with the code in view.",
+      othersLead: "Other public projects.",
     },
     experience: {
       kicker: "02 — Experience",
@@ -672,8 +672,8 @@ export const projects: Project[] = [
       en: "A store and inventory SaaS, sold by subscription. Products, stock, sales, purchases, and cash-on-delivery orders over WhatsApp.",
     },
     role: {
-      es: "Producto propio, de la operación al panel.",
-      en: "A personal product, from the operation to the panel.",
+      es: "Diseño y desarrollo de un producto propio.",
+      en: "Design and development of my own product.",
     },
     problem: {
       es: "Un negocio que vende en el mostrador y por WhatsApp necesita el catálogo, el stock, las ventas y las compras en un solo sistema. Si ese software se ofrece a varios comercios, cada uno configura lo suyo sin ver los datos del otro.",
