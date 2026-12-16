@@ -9,13 +9,7 @@ export const SITE = {
   githubHandle: "andru16",
   url: "https://andru16.github.io/",
   location: "Colombia",
-  /**
-   * TODO: El CV solo incluye el enlace truncado "linkedin.com/in/andres-".
-   * Pega aquí la URL completa, por ejemplo:
-   * "https://www.linkedin.com/in/andres-escobar"
-   * Mientras esta cadena esté vacía, el botón de LinkedIn no se muestra.
-   */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/andres-escobar-developer/",
   /**
    * Retrato opcional. Vacío: no se pinta ninguna foto ni un hueco de foto.
    * Para activarlo, guarda la imagen en public/ y pon aquí la ruta,
