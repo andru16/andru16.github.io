@@ -592,6 +592,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .timeline h3 { font-size: 1.2rem; font-weight: 560; letter-spacing: -0.02em; }
 .place { color: var(--text); margin-top: 0.1rem; }
+.job-link { margin-top: 0.8rem; min-height: 2.4rem; padding: 0.4rem 0.9rem; font-size: 0.9rem; }
 
 .job-points {
   list-style: none;

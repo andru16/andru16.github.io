@@ -21,6 +21,17 @@ export function Experience() {
                 <div>
                   <h3>{job.role[lang]}</h3>
                   <p className="place">{job.place}</p>
+                  {job.link ? (
+                    <a
+                      className="btn btn-ghost job-link"
+                      href={job.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t.experience.viewApp}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                  ) : null}
                   <ul className="job-points">
                     {job.points[lang].map((point) => (
                       <li key={point}>{point}</li>

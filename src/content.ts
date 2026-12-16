@@ -42,6 +42,8 @@ export type Job = {
   when: Copy;
   role: Copy;
   place: string;
+  /** Optional public link to the company's app. */
+  link?: string;
   points: { es: string[]; en: string[] };
 };
 
@@ -166,6 +168,7 @@ export const ui = {
     },
     experience: {
       kicker: "02 — Experiencia",
+      viewApp: "Ver la app",
       title: "Experiencia laboral",
       lead: "Empresas y proyectos donde he trabajado.",
     },
@@ -314,6 +317,7 @@ export const ui = {
     },
     experience: {
       kicker: "02 — Experience",
+      viewApp: "View the app",
       title: "Work experience",
       lead: "Companies and projects where I have worked.",
     },
@@ -803,8 +807,9 @@ export const jobs: Job[] = [
   },
   {
     when: { es: "feb. 2025 — jul. 2025", en: "Feb 2025 — Jul 2025" },
-    role: { es: "Desarrollador backend", en: "Backend developer" },
+    role: { es: "Desarrollador backend · Colaborador", en: "Backend developer · Collaborator" },
     place: "Control ganadero",
+    link: "https://controlganadero.app/",
     points: {
       es: [
         "Diseño de arquitectura e implementación del software.",
