@@ -1,8 +1,7 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { projects, sideProjects, type Project } from "../content";
 import { useI18n } from "../i18n";
-import { chipColor } from "./Logos";
 import { Visual } from "./Visuals";
 
 function readCase(): string | null {
@@ -56,12 +55,11 @@ export function Projects() {
                   <span>{project.status[lang]}</span>
                 </p>
                 <h3>{project.title}</h3>
+                <p className="role">{project.role[lang]}</p>
                 <p>{project.summary[lang]}</p>
                 <ul className="chips">
                   {project.stack.slice(0, 6).map((item) => (
-                    <li key={item} style={{ "--chip": chipColor(item) } as CSSProperties}>
-                      {item}
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
                 <div className="project-actions">
@@ -266,9 +264,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
             <h3>{t.projects.stack}</h3>
             <ul className="chips">
               {project.stack.map((item) => (
-                <li key={item} style={{ "--chip": chipColor(item) } as CSSProperties}>
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </section>

@@ -41,12 +41,6 @@ const BRAND: Record<string, SimpleIcon> = {
   bitbucket: siBitbucket,
 };
 
-/** Algunos logos oficiales son casi negros y se pierden sobre el fondo. */
-const FILL_OVERRIDE: Record<string, string> = {
-  express: "#F4F0E8",
-  angular: "#DD0031",
-};
-
 const CHIP: Record<string, string> = {
   HTML5: "#E34F26",
   CSS3: "#663399",
@@ -88,10 +82,9 @@ export function chipColor(name: string): string | undefined {
 export function BrandIcon({ id }: { id: string }) {
   const icon = BRAND[id];
   if (!icon) return <FallbackIcon id={id} />;
-  const fill = FILL_OVERRIDE[id] ?? `#${icon.hex}`;
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="brand-icon">
-      <path d={icon.path} fill={fill} />
+      <path d={icon.path} fill="currentColor" />
     </svg>
   );
 }

@@ -20,15 +20,14 @@ export function App() {
       <a className="skip" href="#contenido">
         {t.skip}
       </a>
-      <p className="spine">Andrés Escobar — {t.footer}</p>
       <Header />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <About />
         <Services />
-        <Stack />
-        <Projects />
         <Experience />
+        <Projects />
+        <Stack />
+        <About />
         <Education />
         <Contact />
       </main>
