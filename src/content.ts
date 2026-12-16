@@ -31,6 +31,8 @@ export type Project = {
 
 export type SideProject = {
   title: string;
+  /** Hidden from the site for now; kept here so it can come back later. */
+  hidden?: boolean;
   summary: Copy;
   stack: string;
   links: ProjectLink[];
@@ -55,8 +57,8 @@ export const ui = {
     sectionsLabel: "Secciones",
     nav: {
       about: "Sobre mí",
-      services: "Especialidades",
-      stack: "Stack",
+      services: "Habilidades",
+      stack: "Tecnologías",
       projects: "Proyectos",
       experience: "Experiencia",
       education: "Formación",
@@ -70,7 +72,6 @@ export const ui = {
       title: "Desarrollador Full Stack Senior",
       stackLine: "PHP/Laravel · Vue · MERN",
       lead: "Productos completos, de la arquitectura a producción.",
-      availability: "Disponible para trabajo remoto y para equipos en España.",
       projects: "Ver proyectos",
       contact: "Contacto",
       cv: "Descargar CV",
@@ -85,9 +86,9 @@ export const ui = {
       ],
     },
     services: {
-      kicker: "01 — Especialidades",
-      title: "Donde está el oficio.",
-      lead: "Tres frentes. Cada uno con trabajo ya entregado.",
+      kicker: "01 — Habilidades",
+      title: "Habilidades",
+      lead: "Tecnologías con las que trabajo.",
       items: [
         {
           title: "Backend PHP / Laravel",
@@ -137,9 +138,9 @@ export const ui = {
       ] as const,
     },
     stack: {
-      kicker: "04 — Stack",
-      title: "Herramientas con las que ya entrego.",
-      lead: "Interfaz, servidor, datos y el hábito de dejarlo en producción.",
+      kicker: "04 — Tecnologías",
+      title: "Stack tecnológico",
+      lead: "Lenguajes, frameworks y bases de datos que uso.",
       groups: {
         interface: "Interfaz",
         server: "Servidor",
@@ -149,9 +150,10 @@ export const ui = {
     },
     projects: {
       kicker: "03 — Proyectos",
-      title: "Trabajo seleccionado",
-      lead: "Dos productos en vivo y tres casos privados desarrollados de principio a fin.",
+      title: "Proyectos",
+      lead: "Dos productos propios con demo en línea y tres casos de estudio privados.",
       case: "Caso de estudio",
+      demo: "Ver demo",
       close: "Cerrar",
       problem: "Problema",
       solution: "Solución",
@@ -164,15 +166,15 @@ export const ui = {
     },
     experience: {
       kicker: "02 — Experiencia",
-      title: "Trayectoria.",
-      lead: "Cuatro etapas. Del puesto de programación al producto en MERN.",
+      title: "Experiencia laboral",
+      lead: "Empresas y proyectos donde he trabajado.",
     },
     education: {
       kicker: "06 — Formación",
       title: "Estudios y cursos.",
       studies: "Historial académico",
       courses: "Cursos",
-      graduated: "Graduación",
+      graduated: "Año",
     },
     contact: {
       kicker: "07 — Contacto",
@@ -204,8 +206,8 @@ export const ui = {
     sectionsLabel: "Sections",
     nav: {
       about: "About",
-      services: "Expertise",
-      stack: "Stack",
+      services: "Skills",
+      stack: "Technologies",
       projects: "Projects",
       experience: "Experience",
       education: "Education",
@@ -219,7 +221,6 @@ export const ui = {
       title: "Senior Full Stack Developer",
       stackLine: "PHP/Laravel · Vue · MERN",
       lead: "Complete products, from architecture to production.",
-      availability: "Available for remote work and for teams in Spain.",
       projects: "View projects",
       contact: "Contact",
       cv: "Download CV",
@@ -234,9 +235,9 @@ export const ui = {
       ],
     },
     services: {
-      kicker: "01 — Expertise",
-      title: "Where the craft sits.",
-      lead: "Three fronts. Each one already shipped.",
+      kicker: "01 — Skills",
+      title: "Skills",
+      lead: "Technologies I work with.",
       items: [
         {
           title: "PHP / Laravel backend",
@@ -286,9 +287,9 @@ export const ui = {
       ] as const,
     },
     stack: {
-      kicker: "04 — Stack",
-      title: "Tools I already ship with.",
-      lead: "Interface, server, data, and the habit of shipping it.",
+      kicker: "04 — Technologies",
+      title: "Tech stack",
+      lead: "Languages, frameworks, and databases I use.",
       groups: {
         interface: "Interface",
         server: "Server",
@@ -298,9 +299,10 @@ export const ui = {
     },
     projects: {
       kicker: "03 — Projects",
-      title: "Selected work",
-      lead: "Two live products and three private cases, built end to end.",
+      title: "Projects",
+      lead: "Two of my own products with a live demo and three private case studies.",
       case: "Case study",
+      demo: "View demo",
       close: "Close",
       problem: "Problem",
       solution: "Solution",
@@ -312,15 +314,15 @@ export const ui = {
     },
     experience: {
       kicker: "02 — Experience",
-      title: "Track record.",
-      lead: "Four chapters. From the programming desk to a MERN product.",
+      title: "Work experience",
+      lead: "Companies and projects where I have worked.",
     },
     education: {
       kicker: "06 — Education",
       title: "Studies and courses.",
       studies: "Academic record",
       courses: "Courses",
-      graduated: "Graduation",
+      graduated: "Year",
     },
     contact: {
       kicker: "07 — Contact",
@@ -734,6 +736,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario",
+    hidden: true,
     summary: {
       es: "Panel y API para artículos, categorías, proveedores, movimientos de inventario, usuarios y roles. Node.js, Express y MongoDB.",
       en: "A panel and API for articles, categories, suppliers, stock movements, users, and roles. Node.js, Express, and MongoDB.",
@@ -748,6 +751,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario Almacén",
+    hidden: true,
     summary: {
       es: "Almacén en Laravel: productos, marcas, categorías, compras, ventas, facturación, ingresos y salidas, clientes y proveedores.",
       en: "A Laravel warehouse: products, brands, categories, purchases, sales, invoicing, stock in and out, customers, and suppliers.",
@@ -762,6 +766,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     title: "Inventario escolar",
+    hidden: true,
     summary: {
       es: "Aplicación de consola en Python y SQLite para categorías, productos y estadísticas de inventario.",
       en: "A Python and SQLite console app for categories, products, and inventory statistics.",
@@ -852,14 +857,6 @@ export const jobs: Job[] = [
 ];
 
 export const studies: Study[] = [
-  {
-    when: "2026",
-    title: {
-      es: "Tecnólogo en Desarrollo de Software",
-      en: "Technologist degree in Software Development",
-    },
-    place: "Fundación Universitaria Católica Lumen Gentium",
-  },
   {
     when: "2022",
     title: { es: "Técnico en Programación", en: "Technician in Programming" },

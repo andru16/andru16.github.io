@@ -4,10 +4,10 @@ export function Services() {
   const { t } = useI18n();
 
   return (
-    <section className="section reveal" id="especialidades" aria-labelledby="especialidades-title">
+    <section className="section reveal" id="habilidades" aria-labelledby="habilidades-title">
       <div className="wrap">
         <p className="kicker">{t.services.kicker}</p>
-        <h2 id="especialidades-title">{t.services.title}</h2>
+        <h2 id="habilidades-title">{t.services.title}</h2>
         <p className="lede">{t.services.lead}</p>
         <ol className="pillar-grid">
           {t.services.items.map((item, index) => (
