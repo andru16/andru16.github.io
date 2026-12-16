@@ -176,8 +176,8 @@ export const ui = {
     },
     contact: {
       kicker: "07 — Contacto",
-      title: "Un correo basta para empezar.",
-      lead: "Si el trabajo encaja, escríbame. Respondo con el contexto encima de la mesa.",
+      title: "Contáctame.",
+      lead: "Cuénteme sobre su proyecto o su vacante y le respondo pronto.",
       name: "Nombre",
       email: "Correo",
       message: "Mensaje",
@@ -322,8 +322,8 @@ export const ui = {
     },
     contact: {
       kicker: "07 — Contact",
-      title: "An email is enough to begin.",
-      lead: "If the work fits, write to me. I answer with the context on the table.",
+      title: "Contact me.",
+      lead: "Tell me about your project or your role, and I will get back to you soon.",
       name: "Name",
       email: "Email",
       message: "Message",
